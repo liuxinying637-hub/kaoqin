@@ -1,0 +1,17 @@
+怎么得到安装包（APK）
+
+方法一：用电脑上的 Android Studio
+1. 解压本压缩包。
+2. Android Studio 里选 Open，打开 kaoqin-app 文件夹，等它下载依赖（首次较慢）。
+3. 菜单 Build > Build Bundle(s) / APK(s) > Build APK(s)。
+4. 生成的文件在 app/build/outputs/apk/debug/app-debug.apk，发到安卓手机上安装。
+
+方法二：用 GitHub 自动打包（电脑不用装软件）
+1. 在 GitHub 新建一个仓库，把 kaoqin-app 文件夹里的全部内容上传（包括 .github 文件夹）。
+2. 打开仓库的 Actions 页面，等 build-apk 运行完。
+3. 点进这次运行，在 Artifacts 里下载 kaoqin-apk。
+
+说明
+- 这是演示版：定位、扫码、人脸、求助都是模拟的，数据关闭 APP 后清空。
+- 界面用安卓 WebView 显示本地页面，不需要联网。
+- 只能装安卓手机。iPhone 版需要 Mac 和苹果开发者账号。
