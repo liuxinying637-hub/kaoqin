@@ -1,0 +1,26 @@
+name: build-apk
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.7" }
+      - name: arrange files
+        run: |
+          M=app/src/main
+          mkdir -p $M/assets $M/res/drawable $M/java/com/example/kaoqin
+          A=$(grep -l namespace build*.gradle)
+          R=$(grep -l "apply false" build*.gradle)
+          cp "$A" app/build.gradle
+          [ "$R" = build.gradle ] || cp "$R" build.gradle
+          cp index.html $M/assets/
+          cp AndroidManifest.xml $M/
+          cp icon.xml $M/res/drawable/
+          cp MainActivity.java $M/java/com/example/kaoqin/
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: { name: kaoqin-apk, path: app/build/outputs/apk/debug/app-debug.apk }
